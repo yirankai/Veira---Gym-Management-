@@ -1,2 +1,13 @@
-# Veira -Gym-Management
-**Veira** is a mobile-first gym management and digital logbook PWA built for local gyms. It replaces paper sign-in sheets with a permanent entrance QR sticker and daily 4-digit PIN check-in (auto-clearing at midnight PHT), a live 3D floor view with staff-only payment standing, GCash/QR Ph payment verification and  member self-registration.
+# Veira
+
+Ditch the paper logbook. Veira gives local gyms instant QR + daily PIN check-ins, a live 3D floor view, and a searchable digital logbook with CSV export. Track membership standing privately, verify GCash/QR Ph payments in one queue, and give every member a Live Pass—all from a clean, mobile-first dashboard.
+
+## Quick Start
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+See `HANDOFF.md` for full architecture notes, Supabase setup, and the list of preview features ready to port into `src/`.

@@ -1,0 +1,2091 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Veira — Mobile Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-bg:
+        radial-gradient(60% 45% at 50% 0%, rgba(255, 84, 13, 0.14) 0%, transparent 70%),
+        radial-gradient(50% 40% at 85% 95%, rgba(96, 165, 250, 0.08) 0%, transparent 70%),
+        #050507;
+      --phone-bg:
+        radial-gradient(95% 42% at 88% -4%, rgba(255, 84, 13, 0.22) 0%, rgba(255, 148, 43, 0.06) 38%, transparent 70%),
+        radial-gradient(75% 40% at 0% 62%, rgba(96, 165, 250, 0.08) 0%, transparent 65%),
+        radial-gradient(80% 35% at 50% 105%, rgba(255, 148, 43, 0.06) 0%, transparent 70%),
+        linear-gradient(180deg, #13151B 0%, #0B0C0F 44%, #060709 100%);
+      --raised: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+      --raised-solid: #15171C;
+      --sheet-bg: linear-gradient(180deg, rgba(28, 30, 36, 0.94) 0%, rgba(15, 16, 20, 0.98) 100%);
+      --nav-bg: rgba(11, 12, 16, 0.78);
+      --avatar-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --ink: #F5F6F8;
+      --ink-soft: rgba(245, 246, 248, 0.56);
+      --ink-faint: rgba(245, 246, 248, 0.34);
+      --rule: rgba(245, 246, 248, 0.085);
+      --edge: rgba(255, 255, 255, 0.12);
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--edge);
+      --shadow-phone: 0 40px 100px -15px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --action-bg: linear-gradient(180deg, #FFFFFF 0%, #E7E9EE 100%);
+      --on-action: #0A0B0D;
+      --action-shadow: 0 6px 18px -6px rgba(255, 255, 255, 0.35), inset 0 1px 0 #FFFFFF;
+      --heat-62: #FF540D;
+      --heat-80: #FF942B;
+      --heat-92: #FFD185;
+      --hover: rgba(255, 255, 255, 0.04);
+      --noise-opacity: 0.032;
+      --dot-border: #17191F;
+      --pending: #FACC15;
+    }
+
+    html.aluminium {
+      --outer-bg:
+        radial-gradient(65% 50% at 50% 0%, rgba(255, 84, 13, 0.28) 0%, rgba(255, 148, 43, 0.12) 45%, transparent 74%),
+        radial-gradient(55% 45% at 10% 95%, rgba(255, 148, 43, 0.22) 0%, transparent 72%),
+        #F2DFCE;
+      --phone-bg:
+        radial-gradient(110% 48% at 92% -4%, rgba(255, 84, 13, 0.34) 0%, rgba(255, 148, 43, 0.20) 42%, transparent 74%),
+        radial-gradient(90% 46% at -8% 48%, rgba(255, 148, 43, 0.22) 0%, rgba(255, 209, 133, 0.12) 48%, transparent 72%),
+        radial-gradient(95% 40% at 55% 106%, rgba(255, 84, 13, 0.18) 0%, rgba(255, 148, 43, 0.10) 46%, transparent 75%),
+        linear-gradient(180deg, #FFE8D4 0%, #FDF0E4 44%, #F7E4D3 100%);
+      --raised: linear-gradient(180deg, rgba(255, 250, 245, 0.78) 0%, rgba(255, 241, 229, 0.56) 100%);
+      --raised-solid: #FFF5EC;
+      --sheet-bg: linear-gradient(180deg, rgba(255, 249, 243, 0.94) 0%, rgba(251, 236, 223, 0.98) 100%);
+      --nav-bg: rgba(252, 235, 220, 0.74);
+      --avatar-bg: linear-gradient(145deg, rgba(255, 148, 43, 0.22) 0%, rgba(255, 84, 13, 0.10) 100%);
+      --ink: #1C130E;
+      --ink-soft: rgba(28, 19, 14, 0.62);
+      --ink-faint: rgba(28, 19, 14, 0.38);
+      --rule: rgba(140, 62, 18, 0.13);
+      --edge: rgba(255, 252, 248, 0.88);
+      --shadow-card: 0 12px 28px -14px rgba(199, 72, 12, 0.18), 0 2px 6px -2px rgba(120, 48, 12, 0.08), inset 0 1px 0 var(--edge);
+      --pending: #CA8A04;
+      --shadow-phone: 0 38px 92px -18px rgba(140, 52, 10, 0.28), 0 0 0 1px rgba(199, 72, 12, 0.14), inset 0 1px 0 rgba(255, 250, 245, 0.9);
+      --action-bg: linear-gradient(180deg, #2A1D16 0%, #140D09 100%);
+      --on-action: #FFF9F4;
+      --action-shadow: 0 6px 18px -6px rgba(42, 29, 22, 0.42), inset 0 1px 0 rgba(255, 220, 190, 0.22);
+      --hover: rgba(255, 84, 13, 0.06);
+      --noise-opacity: 0.022;
+      --dot-border: #FFF1E5;
+    }
+
+    html.aluminium .gauge-card::after {
+      background: radial-gradient(circle, rgba(255, 84, 13, 0.30) 0%, rgba(255, 148, 43, 0.10) 45%, transparent 72%);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--outer-bg);
+      color: var(--ink);
+      font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      transition: background 280ms ease, color 220ms ease;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      height: min(824px, calc(100vh - 40px));
+      background: var(--phone-bg);
+      border-radius: 46px;
+      box-shadow: var(--shadow-phone);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ultra-subtle machined grain overlay to eliminate gradient banding */
+    .phone::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: var(--noise-opacity);
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .phone > * { position: relative; z-index: 2; }
+
+    @media (max-width: 440px) {
+      body { padding: 0; }
+      .phone {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .display {
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.04;
+    }
+
+    .ink-soft { color: var(--ink-soft); }
+    .ink-faint { color: var(--ink-faint); }
+
+    .surface {
+      background: var(--raised);
+      border: 1px solid var(--rule);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+    }
+
+    .gauge-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .gauge-card::after {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: -28px;
+      width: 168px;
+      height: 168px;
+      background: radial-gradient(circle, rgba(255, 84, 13, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .gauge-card > * { position: relative; z-index: 1; }
+
+    .sheet-surface {
+      background: var(--sheet-bg);
+      border-top: 1px solid var(--edge);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rule-t { border-top: 1px solid var(--rule); }
+
+    .hairline-list > * + * { border-top: 1px solid var(--rule); }
+
+    .hairline-inset > * + * { position: relative; }
+    .hairline-inset > * + *::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 60px;
+      right: 16px;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .row-tap { transition: background-color 140ms ease; }
+    .row-tap:hover, .row-tap:active { background-color: var(--hover); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--avatar-bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid var(--dot-border);
+    }
+
+    .lit-line {
+      height: 1.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--heat-62) 0%, var(--heat-80) 40%, var(--rule) 86%);
+    }
+
+    .btn-action {
+      background: var(--action-bg);
+      color: var(--on-action);
+      font-weight: 600;
+      border-radius: 999px;
+      box-shadow: var(--action-shadow);
+      transition: opacity 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+    .btn-action:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      background: rgba(128, 128, 140, 0.06);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      font-weight: 500;
+      border-radius: 999px;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .btn-ghost:hover { background: var(--hover); }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 20px 26px;
+      scrollbar-width: none;
+    }
+    .scroll-area::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      transition: color 180ms ease, transform 120ms ease;
+    }
+    .tab-btn:active { transform: scale(0.93); }
+    .tab-btn::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      transform: translateX(-50%) scale(0);
+      background: var(--heat-62);
+      box-shadow: 0 0 8px rgba(255, 84, 13, 0.75);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-btn.is-active::after { transform: translateX(-50%) scale(1); }
+
+    .view-enter { animation: viewIn 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .qr-grid { display: grid; grid-template-columns: repeat(17, 1fr); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes beaconBreath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.22); } }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 84, 13, 0.55); }
+      50% { box-shadow: 0 0 0 4px rgba(255, 84, 13, 0); }
+    }
+    .ring-spin { animation: spinSlow 18s linear infinite; }
+    .beacon-hot { transform-origin: bottom center; animation: beaconBreath 1.5s ease-in-out infinite; }
+    .dot-hot { animation: dotPulse 2.2s ease-in-out infinite; }
+
+    #veiraSplash {
+      position: absolute;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 46px 26px 32px;
+      background: #090A0C;
+      color: #F5F6F8;
+      transform: translateY(0%);
+      transition: transform 620ms cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    html.aluminium #veiraSplash {
+      background: #F6ECE1;
+      color: #1C130E;
+    }
+    #veiraSplash.is-hidden {
+      transform: translateY(-102%);
+      pointer-events: none;
+    }
+    @keyframes veilSlideL {
+      from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+      to { clip-path: inset(0 0 0% 0); opacity: 1; }
+    }
+    @keyframes veilSlideR {
+      from { clip-path: inset(100% 0 0 0); opacity: 0.4; }
+      to { clip-path: inset(0% 0 0 0); opacity: 1; }
+    }
+    @keyframes veilRule {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes veilText {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .v-left-in { animation: veilSlideL 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .v-right-in { animation: veilSlideR 580ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .v-word-in { animation: veilText 520ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .v-rule-fill {
+      transform-origin: left center;
+      animation: veilRule 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-colophon { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    html.aluminium .splash-colophon { border-top: 1px solid rgba(28, 19, 14, 0.14); }
+    .splash-muted { color: rgba(245, 246, 248, 0.42); }
+    html.aluminium .splash-muted { color: rgba(28, 19, 14, 0.48); }
+  
+    /* Interactive Game-Style Spotlight Tour */
+    #tourOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+    #tourSpotlight {
+      position: absolute;
+      border-radius: 22px;
+      box-shadow: 0 0 0 9999px rgba(6, 7, 10, 0.72), 0 0 0 2px #FF540D, 0 0 22px rgba(255, 84, 13, 0.48);
+      pointer-events: none;
+      transition: all 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #tourCard {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      z-index: 82;
+      border-radius: 24px;
+      padding: 16px 18px;
+      background: var(--sheet-bg);
+      border: 1px solid var(--edge);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--edge);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      transition: top 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    @keyframes spotPulse {
+      0%, 100% { box-shadow: 0 0 0 9999px rgba(6, 7, 10, 0.72), 0 0 0 2px #FF540D, 0 0 18px rgba(255, 84, 13, 0.42); }
+      50% { box-shadow: 0 0 0 9999px rgba(6, 7, 10, 0.72), 0 0 0 3px #FF942B, 0 0 30px rgba(255, 148, 43, 0.65); }
+    }
+    #tourSpotlight.is-pulsing {
+      animation: spotPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <!-- Minimal iOS-like Status Row -->
+    <div class="flex items-center justify-between px-6 pb-2 pt-4 text-[11px] font-semibold">
+      <span id="statusClock" class="tabular-nums">9:41</span>
+      <span class="h-[22px] w-[86px] rounded-full bg-black/90 ring-1 ring-white/5" aria-hidden="true"></span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="startTour(0)" title="New user guidelines" aria-label="New user guidelines"
+                class="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ink-soft transition hover:opacity-100"
+                style="background: var(--hover); border: 1px solid var(--rule);">?</button>
+        <button id="btnTheme" class="rounded-full px-2.5 py-0.5 text-[11px] font-medium ink-soft transition hover:opacity-100" style="background: var(--hover);">Light</button>
+      </div>
+    </div>
+
+    <!-- Compact Top Title Row -->
+    <div class="flex items-end justify-between px-5 pb-3.5 pt-1">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="replaySplash()" title="Replay Veira loading screen"
+                class="shrink-0 transition active:scale-95" aria-label="Veira — replay loading screen">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vhBronzeL" x1="6" y1="10" x2="24" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8E2C6"/>
+                <stop offset="48%" stop-color="#D98A4E"/>
+                <stop offset="100%" stop-color="#8A3E1B"/>
+              </linearGradient>
+              <linearGradient id="vhBronzeR" x1="23" y1="40" x2="42" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C85A24"/>
+                <stop offset="50%" stop-color="#F0B57E"/>
+                <stop offset="100%" stop-color="#FFF1DE"/>
+              </linearGradient>
+            </defs>
+            <path d="M6.5 10.5H15.1L23.5 30.2L20.3 39.5L6.5 10.5Z" fill="url(#vhBronzeL)"/>
+            <path d="M32.9 10.5H41.5L27.7 39.5H23.1L32.9 10.5Z" fill="url(#vhBronzeR)"/>
+            <path d="M15.1 10.5L23.5 30.2L20.3 39.5L13.1 17.5L15.1 10.5Z" fill="#000" fill-opacity="0.16"/>
+          </svg>
+        </button>
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] ink-soft">Veira · <span id="headerGymName">Iron Yard Talamban</span></p>
+          <h1 id="screenTitle" class="display mt-0.5 text-[23px] truncate max-w-[240px]">Floor</h1>
+        </div>
+      </div>
+      <div id="headerRight"></div>
+    </div>
+
+    <!-- Scrollable Screen Body -->
+    <div class="scroll-area">
+      <!-- FLOOR VIEW -->
+      <section id="view-staff" class="space-y-5">
+        <!-- Elevated Klang Ring Gauge Card -->
+        <div class="gauge-card flex items-center gap-4 rounded-[26px] p-4 surface">
+          <div class="relative h-[104px] w-[104px] shrink-0">
+            <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90">
+              <defs>
+                <linearGradient id="heatArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C72508" />
+                  <stop offset="52%" stop-color="#FF540D" />
+                  <stop offset="100%" stop-color="#FFE4A8" />
+                </linearGradient>
+              </defs>
+              <!-- Faint machined dial ticks -->
+              <circle cx="60" cy="60" r="39" fill="none" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="1 5.1" opacity="0.85" />
+              <!-- Track -->
+              <circle cx="60" cy="60" r="49" fill="none" stroke="var(--rule)" stroke-width="9" />
+              <!-- Progress arc -->
+              <circle id="gaugeArc" cx="60" cy="60" r="49" fill="none" stroke="url(#heatArc)" stroke-width="9"
+                      stroke-linecap="round" stroke-dasharray="308" stroke-dashoffset="120"
+                      style="filter: drop-shadow(0 0 8px rgba(255,84,13,0.52)); transition: stroke-dashoffset 450ms cubic-bezier(0.22,1,0.36,1);" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="gaugeCount" class="display text-[26px]">7</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Inside</span>
+            </div>
+          </div>
+
+          <div class="grid flex-1 grid-cols-3 divide-x text-center" style="--tw-divide-opacity:1; border-color:var(--rule);">
+            <div class="px-1">
+              <p id="statOverdue" class="display text-[22px]" style="color:#FF540D">3</p>
+              <p class="mt-1 text-[10px] font-medium ink-soft">Overdue</p>
+            </div>
+            <div class="px-1" style="border-color: var(--rule);">
+              <p id="statGrace" class="display text-[22px]" style="color:#FF942B">1</p>
+              <p class="mt-1 text-[10px] font-medium ink-soft">Grace</p>
+            </div>
+            <div class="px-1" style="border-color: var(--rule);">
+              <p id="statPaid" class="display text-[22px]">2</p>
+              <p class="mt-1 text-[10px] font-medium ink-soft">Paid</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Floor View -->
+        <div id="floor3dWrap" class="rounded-[26px] p-4 surface">
+          <div id="isoStage" class="relative flex h-64 w-full cursor-grab select-none items-center justify-center overflow-hidden rounded-2xl active:cursor-grabbing"
+               style="touch-action: none; background: radial-gradient(circle at 50% 45%, rgba(255,84,13,0.10), rgba(0,0,0,0.20) 76%); border: 1px solid var(--rule);">
+            <!-- Angle Readout -->
+            <div class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full px-2.5 py-0.5 text-[9px] font-semibold tabular-nums ink-soft"
+                 style="background: color-mix(in srgb, var(--raised-solid) 82%, transparent); border: 1px solid var(--rule); backdrop-filter: blur(8px);">
+              <span id="isoReadout">52° · -28°</span>
+            </div>
+            <!-- Zoom Controls -->
+            <div class="absolute right-2.5 top-2.5 z-10 flex items-center gap-1">
+              <button type="button" onclick="adjustIsoZoom(-0.14)" aria-label="Zoom out"
+                class="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold leading-none ink-soft transition hover:opacity-100"
+                style="background: color-mix(in srgb, var(--raised-solid) 85%, transparent); border: 1px solid var(--rule);">−</button>
+              <button type="button" onclick="adjustIsoZoom(0.14)" aria-label="Zoom in"
+                class="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold leading-none ink-soft transition hover:opacity-100"
+                style="background: color-mix(in srgb, var(--raised-solid) 85%, transparent); border: 1px solid var(--rule);">+</button>
+            </div>
+
+            <div id="isoPlane" class="relative h-[164px] w-[264px]"
+                 style="transform: perspective(680px) scale(1) rotateX(52deg) rotateZ(-28deg); transform-style: preserve-3d; transition: transform 240ms cubic-bezier(0.22,1,0.36,1);">
+              <!-- Base slab edge for 3D depth -->
+              <div class="absolute inset-0 rounded-xl"
+                   style="transform: translateZ(-8px); background: rgba(0,0,0,0.28); border: 1px solid var(--rule);"></div>
+              <!-- Floor surface -->
+              <div class="absolute inset-0 rounded-xl"
+                   style="background: var(--raised-solid); border: 1px solid var(--rule); background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px), linear-gradient(to bottom, var(--rule) 1px, transparent 1px); background-size: 26px 26px; box-shadow: inset 0 0 24px rgba(255,84,13,0.06);"></div>
+              <!-- Gym zones -->
+              <div class="absolute left-2.5 top-2.5 flex h-11 w-16 items-center justify-center rounded-md border text-[7px] font-bold uppercase tracking-wider ink-soft"
+                   style="border-color: var(--rule); background: color-mix(in srgb, var(--ink) 4%, transparent); transform: translateZ(2px);">Racks</div>
+              <div class="absolute right-2.5 top-2.5 flex h-11 w-16 items-center justify-center rounded-md border text-[7px] font-bold uppercase tracking-wider ink-soft"
+                   style="border-color: var(--rule); background: color-mix(in srgb, var(--ink) 4%, transparent); transform: translateZ(2px);">Cardio</div>
+              <div class="absolute bottom-2.5 left-2.5 flex h-7 w-16 items-center justify-center rounded-md border text-[7px] font-bold uppercase tracking-wider"
+                   style="border-color: rgba(255,148,43,0.48); background: rgba(255,148,43,0.10); color: #FF942B; transform: translateZ(3px);">Desk</div>
+              <div class="absolute bottom-2.5 right-2.5 flex h-8 w-16 items-center justify-center rounded-md border text-[7px] font-bold uppercase tracking-wider ink-soft"
+                   style="border-color: var(--rule); background: color-mix(in srgb, var(--ink) 3%, transparent); transform: translateZ(2px);">Mats</div>
+              <div id="isoBeacons" class="absolute inset-0" style="transform-style: preserve-3d;"></div>
+            </div>
+          </div>
+
+          <!-- Camera Angle Presets -->
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setIsoPreset('iso')" data-iso-preset="iso" class="iso-preset-btn rounded-full px-3 py-1 text-[10px] font-semibold transition">Iso</button>
+              <button type="button" onclick="setIsoPreset('top')" data-iso-preset="top" class="iso-preset-btn rounded-full px-3 py-1 text-[10px] font-semibold transition">Top</button>
+              <button type="button" onclick="setIsoPreset('low')" data-iso-preset="low" class="iso-preset-btn rounded-full px-3 py-1 text-[10px] font-semibold transition">Low</button>
+            </div>
+            <button type="button" onclick="setIsoPreset('iso')" class="text-[10px] font-medium ink-soft transition hover:opacity-100">Reset</button>
+          </div>
+          <p class="mt-2 text-center text-[10px] ink-faint">Drag to rotate · Pinch/scroll to zoom · Tap a beacon</p>
+        </div>
+
+        <!-- Grouped Clean User Lists -->
+        <div id="floorList" class="space-y-5"></div>
+      </section>
+
+      <!-- ENTRANCE QR STICKER + DAILY PIN VIEW -->
+      <section id="view-desk" class="hidden pt-2 text-center space-y-4">
+        <div id="tourQrCard" class="relative mx-auto inline-flex">
+          <div class="pointer-events-none absolute -inset-4 rounded-[36px] opacity-55 blur-2xl" style="background: radial-gradient(circle, rgba(255,84,13,0.26) 0%, transparent 72%);"></div>
+          <div class="relative inline-flex flex-col items-center rounded-[28px] bg-white p-5 shadow-2xl ring-1 ring-black/5">
+            <div id="qrMatrix" class="qr-grid h-48 w-48"></div>
+            <p class="mt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-900">Veira · Scan to Check In</p>
+            <p class="mt-0.5 text-[10px] text-neutral-500">Permanent sticker · Ask desk for PIN</p>
+          </div>
+        </div>
+
+        <div id="tourPinCard" class="rounded-[24px] p-4 surface">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em]" style="color:#FF942B;">Today&apos;s Whiteboard PIN</p>
+          <div class="mt-2 flex items-center justify-center gap-3">
+            <span id="dailyPinDisplay" class="display text-[32px] tracking-[0.22em]">4821</span>
+            <button type="button" onclick="copyDailyPin()" class="btn-ghost px-3 py-1 text-[11px]">Copy</button>
+          </div>
+          <p class="mt-1.5 text-[11px] ink-soft">Clears automatically at midnight (Asia/Manila)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="showToast('Print-ready QR sticker queued')" class="btn-ghost py-2.5 text-xs">Print Sticker</button>
+          <button type="button" onclick="openPinModal()" class="btn-action py-2.5 text-xs">Test Scan + PIN</button>
+        </div>
+        <p class="text-[10px] ink-faint">One printed QR · Zero tablet</p>
+      </section>
+
+      <!-- MEMBER VIEW -->
+      <section id="view-member" class="hidden space-y-4 pt-1">
+        <!-- Hero Live Pass Card -->
+        <div id="tourMemberCard" class="relative overflow-hidden rounded-[28px] p-5 text-center surface">
+          <div id="memberCardGlow" class="pointer-events-none absolute left-1/2 top-14 h-44 w-44 -translate-x-1/2 rounded-full opacity-22 blur-3xl" style="background:#FF540D;"></div>
+
+          <div class="relative mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">
+            <span id="memberCodeTop" class="font-mono">IYT-101</span>
+            <span id="memberLiveClock" class="font-mono tabular-nums" style="color:var(--ink)">--:--:--</span>
+          </div>
+
+          <div class="relative mx-auto flex h-32 w-32 items-center justify-center">
+            <svg viewBox="0 0 150 150" class="ring-spin absolute inset-0 h-full w-full">
+              <circle id="memberHaloArc" cx="75" cy="75" r="65" fill="none" stroke="#FF540D" stroke-width="4.5"
+                      stroke-dasharray="290 120" stroke-linecap="round"
+                      style="filter: drop-shadow(0 0 9px rgba(255,84,13,0.5));" />
+            </svg>
+            <div class="relative z-10 flex h-[88px] w-[88px] flex-col items-center justify-center rounded-full"
+                 style="background: radial-gradient(circle at 30% 22%, rgba(255,255,255,0.16), rgba(0,0,0,0.34) 82%); border:1px solid var(--edge); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);">
+              <span id="memberInitials" class="display text-[22px]">PM</span>
+              <span id="memberFloorState" class="mt-0.5 text-[8px] font-bold uppercase tracking-[0.14em] ink-soft">On Floor</span>
+            </div>
+          </div>
+
+          <h2 id="memberNameHeading" class="display relative mt-3 text-[21px]">Paolo Mendoza</h2>
+          <div id="memberStandingBadge" class="relative mt-1.5 flex justify-center"></div>
+
+          <div class="lit-line my-4"></div>
+
+          <p id="memberSessionLine" class="relative text-xs ink-soft tabular-nums">
+            In 9:12 PM · Clears <span id="memberExpires" class="font-semibold" style="color:var(--ink)">11:59 PM</span>
+          </p>
+
+          <div id="memberActionRow" class="relative mt-3.5"></div>
+        </div>
+
+        <!-- Account & GCash Dues Card -->
+        <div>
+          <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Membership &amp; Dues</p>
+          <div class="overflow-hidden rounded-[24px] surface hairline-list text-[13px]">
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="ink-soft">Monthly Plan</span>
+              <span id="memberPlanRate" class="font-semibold tabular-nums">₱650 / mo</span>
+            </div>
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="ink-soft">GCash</span>
+              <button type="button" onclick="copyGcashNumber()" class="flex items-center gap-2 font-mono text-[12px] font-semibold">
+                <span>0917 555 0148</span>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-sans font-semibold" style="background: var(--hover); border: 1px solid var(--rule);">Copy</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="ink-soft">Bound Phone</span>
+              <span class="text-[12px] font-medium" style="color:#34D399;">Verified</span>
+            </div>
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="ink-soft">Dues Reminders</span>
+              <button type="button" id="btnPushToggle" onclick="toggleMemberPush()"
+                      class="relative h-6 w-11 rounded-full transition" style="background:#FF540D;" aria-label="Toggle dues reminders">
+                <span id="pushKnob" class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform" style="transform: translateX(20px);"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btnOpenProof" class="btn-action w-full py-3.5 text-sm">
+          Submit GCash Reference
+        </button>
+
+        <!-- Polite Reminder Banner (shown when overdue or pinged) -->
+        <div id="memberReminderCard" class="hidden rounded-[22px] p-4 surface" style="border-left: 3px solid #FF942B;">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em]" style="color:#FF942B;">From Front Desk</p>
+          <p class="mt-1.5 text-xs leading-relaxed ink-soft">
+            Hi Pao! Friendly reminder — your monthly dues (₱650) are past due. Send via GCash (<span class="font-mono" style="color:var(--ink)">0917 555 0148</span>) and submit your ref above to pause reminders. Salamat!
+          </p>
+        </div>
+
+        <!-- Privacy-Minimized Personal History -->
+        <div>
+          <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Your Recent Visits</p>
+          <div id="memberHistory" class="overflow-hidden rounded-[24px] surface hairline-list text-[13px]"></div>
+        </div>
+
+      </section>
+
+      <!-- MEMBER REGISTRATION VIEW -->
+      <section id="view-register" class="hidden space-y-4 pt-1">
+        <div class="rounded-[26px] p-5 surface text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:#FF942B;">New Member</p>
+          <h2 class="display mt-1 text-[22px]">Create Your Live Pass</h2>
+          <p class="mt-1.5 text-xs ink-soft leading-relaxed">
+            No RFID card or paper logbook. Register once and check in with the counter QR + Daily PIN.
+          </p>
+          <button type="button" onclick="startTour(5)"
+                  class="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition"
+                  style="background: var(--hover); border: 1px solid var(--rule); color: #FF942B;">
+            <span>?</span> How Veira Works
+          </button>
+        </div>
+
+        <form id="registerForm" class="space-y-4">
+          <!-- Profile fields card -->
+          <div class="overflow-hidden rounded-[24px] surface hairline-list">
+            <label class="block px-4 py-3">
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Full Name *</span>
+              <input id="regName" type="text" required placeholder="e.g. Marco Santos"
+                     class="mt-1 w-full bg-transparent text-[14px] font-medium focus:outline-none" style="color:var(--ink)" />
+            </label>
+            <label class="block px-4 py-3">
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Nickname</span>
+              <input id="regNick" type="text" placeholder="Shown to front desk"
+                     class="mt-1 w-full bg-transparent text-[14px] font-medium focus:outline-none" style="color:var(--ink)" />
+            </label>
+            <label class="block px-4 py-3">
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Mobile Number</span>
+              <input id="regPhone" type="tel" inputmode="tel" placeholder="09XX XXX XXXX"
+                     class="mt-1 w-full bg-transparent font-mono text-[14px] focus:outline-none" style="color:var(--ink)" />
+            </label>
+          </div>
+
+          <!-- Plan selection -->
+          <div>
+            <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Select Plan</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-plan="650" onclick="selectRegPlan(650, 'Regular')"
+                      class="reg-plan-btn rounded-[20px] p-3.5 text-left surface transition">
+                <p class="text-[11px] font-semibold uppercase tracking-wider ink-soft">Regular</p>
+                <p class="display mt-1 text-[20px]">₱650<span class="text-[11px] font-medium ink-soft">/mo</span></p>
+              </button>
+              <button type="button" data-plan="500" onclick="selectRegPlan(500, 'Student')"
+                      class="reg-plan-btn rounded-[20px] p-3.5 text-left surface transition">
+                <p class="text-[11px] font-semibold uppercase tracking-wider ink-soft">Student</p>
+                <p class="display mt-1 text-[20px]">₱500<span class="text-[11px] font-medium ink-soft">/mo</span></p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Device Binding + Privacy (R.A. 10173) -->
+          <div class="overflow-hidden rounded-[24px] surface hairline-list text-[12px]">
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="ink-soft">Device Binding</span>
+              <span class="font-semibold" style="color:#34D399;">This phone</span>
+            </div>
+            <div class="px-4 py-3">
+              <label class="flex cursor-pointer items-start gap-3">
+                <input id="regPrivacy" type="checkbox" required
+                       class="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#FF540D]" />
+                <span class="leading-snug ink-soft">
+                  I agree to the <strong style="color:var(--ink)">R.A. 10173 Privacy Notice</strong> — my check-in times and standing are visible only to gym staff.
+                </span>
+              </label>
+              <button type="button" onclick="document.getElementById('regPrivacyDetail').classList.toggle('hidden')"
+                      class="mt-2 pl-7 text-[11px] font-semibold" style="color:#FF942B;">Read Bisaya / English summary</button>
+              <p id="regPrivacyDetail" class="mt-2 hidden rounded-xl p-2.5 text-[11px] leading-relaxed ink-soft"
+                 style="background: var(--hover); border: 1px solid var(--rule);">
+                Veira collects only your name, optional phone number, device ID hash, and daily check-in timestamps. Other members never see your payment status.<br/>
+                <em class="opacity-80">Bisaya: Dili makita sa ubang member ang imong payment status.</em>
+              </p>
+            </div>
+          </div>
+
+          <p id="regError" class="hidden rounded-2xl px-4 py-2.5 text-xs"
+             style="background:rgba(199,37,8,0.22); color:#FFD185;"></p>
+
+          <button type="submit" class="btn-action w-full py-3.5 text-sm">
+            Create My Live Pass
+          </button>
+          <button type="button" onclick="switchTab('member')"
+                  class="w-full py-1.5 text-center text-xs font-medium ink-soft">
+            Already registered? View Live Pass
+          </button>
+        </form>
+      </section>
+
+            <!-- DIGITAL MEMBER LOGBOOK (ALL REGISTERED: INSIDE & OUTSIDE) -->
+      <section id="view-checkin" class="hidden space-y-4">
+        <!-- Presence Summary KPIs -->
+        <div id="tourLogKpis" class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-[20px] px-2 py-3 surface">
+            <p id="logTotal" class="display text-[22px]">8</p>
+            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider ink-soft">Registered</p>
+          </div>
+          <div class="rounded-[20px] px-2 py-3 surface">
+            <p id="logInside" class="display text-[22px]" style="color:#34D399;">7</p>
+            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider ink-soft">Inside</p>
+          </div>
+          <div class="rounded-[20px] px-2 py-3 surface">
+            <p id="logOutside" class="display text-[22px] ink-soft">1</p>
+            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider ink-soft">Outside</p>
+          </div>
+        </div>
+
+        <!-- Online/Offline & Sync controls -->
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnToggleOnline" class="btn-ghost px-3 py-1.5 text-[11px]">Online · Tap for Offline</button>
+          <button id="btnSyncNow" class="hidden btn-action px-3.5 py-1.5 text-[11px]">Sync (0)</button>
+        </div>
+
+        <!-- Search -->
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ink-faint" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="checkinSearch" type="text" placeholder="Search registered members"
+                 class="w-full rounded-2xl py-2.5 pl-10 pr-4 text-sm surface focus:outline-none" style="color:var(--ink)" />
+        </div>
+
+        <!-- Filter Pills: All / Inside / Outside -->
+        <div id="tourLogFilters" class="flex items-center gap-1.5">
+          <button type="button" onclick="setLogFilter('all')" data-log-filter="all" class="log-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition">All</button>
+          <button type="button" onclick="setLogFilter('inside')" data-log-filter="inside" class="log-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition">Inside</button>
+          <button type="button" onclick="setLogFilter('outside')" data-log-filter="outside" class="log-filter-btn rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition">Outside</button>
+        </div>
+
+        <!-- Unified Digital Logbook Card -->
+        <div id="checkinList" class="overflow-hidden rounded-[26px] surface hairline-inset"></div>
+
+        <p class="pb-1 text-center text-[10px] ink-faint">Replaces paper logbook · Clears daily sessions midnight PHT</p>
+      </section>
+
+      <!-- OWNER VIEW: GYM PROFILE & DASHBOARD -->
+      <section id="view-owner" class="hidden space-y-5 pt-1">
+        <!-- Gym Profile Card -->
+        <div class="relative overflow-hidden rounded-[28px] p-5 surface">
+          <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl" style="background:#FF540D;"></div>
+          <div class="relative flex items-start justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold tracking-tight"
+                   style="background: linear-gradient(135deg, #FF942B 0%, #FF540D 55%, #A63208 100%); color: #FFF8F1; box-shadow: 0 8px 20px -6px rgba(255,84,13,0.5);">
+                <span id="ownerGymMono">IY</span>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:#FF942B;">Gym Profile · Owner</p>
+                <h2 id="ownerGymName" class="display truncate mt-0.5 text-[19px]">Iron Yard Talamban</h2>
+                <p id="ownerGymLoc" class="mt-0.5 truncate text-[11px] ink-soft">Talamban, Cebu City</p>
+              </div>
+            </div>
+            <button type="button" onclick="openGymEditModal()" class="btn-ghost shrink-0 px-3 py-1.5 text-[11px]">Edit</button>
+          </div>
+
+          <div class="lit-line my-4"></div>
+
+          <div class="relative grid grid-cols-4 gap-2 text-center text-[11px]">
+            <div>
+              <p id="gymRateReg" class="font-bold tabular-nums">₱650</p>
+              <p class="text-[9px] uppercase tracking-wider ink-soft">Regular</p>
+            </div>
+            <div>
+              <p id="gymRateStu" class="font-bold tabular-nums">₱500</p>
+              <p class="text-[9px] uppercase tracking-wider ink-soft">Student</p>
+            </div>
+            <div>
+              <p id="gymGraceDays" class="font-bold tabular-nums">3d</p>
+              <p class="text-[9px] uppercase tracking-wider ink-soft">Grace</p>
+            </div>
+            <div>
+              <p class="font-bold tabular-nums">11:59 PM</p>
+              <p class="text-[9px] uppercase tracking-wider ink-soft">Reset</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Owner KPI Dashboard -->
+        <div id="ownerKpis" class="grid grid-cols-2 gap-3"></div>
+
+        <!-- Payout / GCash Details -->
+        <div class="flex items-center justify-between gap-3 rounded-[22px] px-4 py-3 surface">
+          <div class="min-w-0">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">GCash Account</p>
+            <p id="ownerGcashLine" class="mt-0.5 truncate font-mono text-[12px] font-semibold">0917 555 0148 · IRON YARD</p>
+          </div>
+          <button type="button" onclick="copyGcashNumber()" class="btn-ghost shrink-0 px-3 py-1 text-[11px]">Copy</button>
+        </div>
+
+        <!-- Verification Queue -->
+        <div>
+          <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Pending Verification</p>
+          <div id="ownerQueue" class="overflow-hidden rounded-[26px] surface hairline-list"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div>
+          <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Recent Activity</p>
+          <div id="ownerAudit" class="overflow-hidden rounded-[26px] surface hairline-list text-xs"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Frosted Bottom Tab Bar -->
+    <nav class="rule-t grid grid-cols-5 px-2 pb-6 pt-3 backdrop-blur-2xl" style="background: var(--nav-bg); backdrop-filter: blur(26px) saturate(165%); -webkit-backdrop-filter: blur(26px) saturate(165%);">
+      <button data-tab="staff" class="tab-btn flex flex-col items-center gap-1 text-[10px] font-semibold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>
+        <span>Floor</span>
+      </button>
+      <button data-tab="desk" class="tab-btn flex flex-col items-center gap-1 text-[10px] font-semibold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
+        <span>QR</span>
+      </button>
+      <button data-tab="member" class="tab-btn flex flex-col items-center gap-1 text-[10px] font-semibold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+        <span>Pass</span>
+      </button>
+      <button data-tab="checkin" class="tab-btn flex flex-col items-center gap-1 text-[10px] font-semibold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Log</span>
+      </button>
+      <button data-tab="owner" class="tab-btn flex flex-col items-center gap-1 text-[10px] font-semibold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M4 19h16M7 15v-5M12 15V7M17 15v-3"/></svg>
+        <span>Owner</span>
+      </button>
+    </nav>
+
+    <!-- Inside-Phone Toast -->
+    <div id="toast" class="pointer-events-none absolute inset-x-4 bottom-24 z-40 hidden rounded-2xl px-4 py-2.5 text-center text-xs font-medium shadow-2xl surface" style="border-left: 3px solid var(--heat-62);"></div>
+
+    <!-- GCash Proof Sheet -->
+    <div id="proofModal" class="absolute inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-sm">
+      <form id="proofForm" class="sheet-surface w-full rounded-t-[34px] p-6 pb-8 space-y-4">
+        <div class="mx-auto h-1 w-10 rounded-full" style="background: var(--rule);"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="display text-lg">GCash Reference</h3>
+          <button type="button" id="btnCloseProof" class="ink-soft text-sm">✕</button>
+        </div>
+        <input id="proofRefInput" type="text" required placeholder="e.g. GC-7721-5509-12"
+               class="w-full rounded-2xl px-4 py-3 font-mono text-sm" style="background: rgba(0,0,0,0.14); border:1px solid var(--rule); color:var(--ink)" />
+        <p id="proofError" class="hidden rounded-xl px-3 py-2 text-xs" style="background:rgba(199,37,8,0.22); color:#FFD185;"></p>
+        <button type="submit" class="btn-action w-full py-3.5 text-sm">Submit Proof</button>
+      </form>
+    </div>
+
+    <!-- Member Action Sheet (from row or 3D beacon tap) -->
+    <div id="beaconModal" class="absolute inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-sm">
+      <div id="beaconModalCard" class="sheet-surface w-full rounded-t-[34px] p-6 pb-8 space-y-4"></div>
+    </div>
+
+    <!-- Interactive Game-Style Spotlight Walkthrough -->
+    <div id="tourOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Interactive Guide">
+      <div id="tourSpotlight" class="is-pulsing"></div>
+      <div id="tourCard">
+        <div class="flex items-center justify-between gap-2">
+          <span id="tourStepTag" class="font-mono text-[10px] font-bold uppercase tracking-[0.16em]" style="color:#FF942B;">Step 1 of 6</span>
+          <button type="button" onclick="endTour()" class="text-[11px] font-medium ink-soft hover:opacity-100">Skip</button>
+        </div>
+        <h3 id="tourTitle" class="display mt-1.5 text-[18px]">Welcome to Veira</h3>
+        <p id="tourBody" class="mt-1 text-[12px] leading-relaxed ink-soft"></p>
+        <div class="mt-3.5 flex items-center justify-between gap-2">
+          <div id="tourDots" class="flex items-center gap-1.5"></div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="tourBackBtn" onclick="prevTourStep()" class="btn-ghost px-3 py-1.5 text-[11px]">Back</button>
+            <button type="button" id="tourNextBtn" onclick="nextTourStep()" class="btn-action px-4 py-1.5 text-[11px]">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Veira Editorial Launch Screen -->
+    <div id="veiraSplash" aria-label="Loading Veira">
+      <!-- Top quiet meta row -->
+      <div class="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] splash-muted">
+        <span>Veira</span>
+        <span id="splashClock" class="font-mono tabular-nums">00:00</span>
+      </div>
+
+      <!-- Center architectural monogram -->
+      <div class="flex flex-col items-center">
+        <div id="splashLogoWrap">
+          <svg width="86" height="86" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vsBronzeL" x1="6" y1="10" x2="24" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8E2C6"/>
+                <stop offset="48%" stop-color="#D98A4E"/>
+                <stop offset="100%" stop-color="#8A3E1B"/>
+              </linearGradient>
+              <linearGradient id="vsBronzeR" x1="23" y1="40" x2="42" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C85A24"/>
+                <stop offset="50%" stop-color="#F0B57E"/>
+                <stop offset="100%" stop-color="#FFF1DE"/>
+              </linearGradient>
+            </defs>
+            <path class="v-left-in" d="M6.5 10.5H15.1L23.5 30.2L20.3 39.5L6.5 10.5Z" fill="url(#vsBronzeL)"/>
+            <path class="v-right-in" d="M32.9 10.5H41.5L27.7 39.5H23.1L32.9 10.5Z" fill="url(#vsBronzeR)"/>
+            <path class="v-left-in" d="M15.1 10.5L23.5 30.2L20.3 39.5L13.1 17.5L15.1 10.5Z" fill="#000" fill-opacity="0.16"/>
+          </svg>
+        </div>
+        <h2 class="v-word-in mt-5 text-[15px] font-bold uppercase tracking-[0.42em]" style="padding-left:0.42em;">Veira</h2>
+      </div>
+
+      <!-- Bottom razor hairline + numeric counter colophon -->
+      <div>
+        <div class="mb-3 h-px w-full overflow-hidden" style="background: rgba(128,128,128,0.2);">
+          <div id="splashBar" class="v-rule-fill h-full w-full" style="background: #D98A4E;"></div>
+        </div>
+        <div class="splash-colophon flex items-center justify-between pt-3 text-[10px] font-medium uppercase tracking-[0.2em] splash-muted">
+          <span id="splashGymName">Iron Yard Talamban</span>
+          <span id="splashPct" class="font-mono font-semibold tabular-nums" style="color:inherit;">00</span>
+          <span class="font-mono">CEB · PHT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Gym Profile Bottom Sheet -->
+    <div id="gymEditModal" class="absolute inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-sm">
+      <form id="gymEditForm" class="sheet-surface w-full rounded-t-[34px] p-6 pb-8 space-y-3.5">
+        <div class="mx-auto h-1 w-10 rounded-full" style="background: var(--rule);"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="display text-lg">Edit Gym Profile</h3>
+          <button type="button" onclick="closeGymEditModal()" class="ink-soft text-sm">✕</button>
+        </div>
+        <div class="overflow-hidden rounded-[22px] hairline-list" style="background: var(--hover); border: 1px solid var(--rule);">
+          <label class="block px-4 py-2.5">
+            <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Owner Name</span>
+            <input id="editOwnerName" type="text" required placeholder="e.g. Rico" class="mt-0.5 w-full bg-transparent text-sm font-medium focus:outline-none" style="color:var(--ink)" />
+          </label>
+          <label class="block px-4 py-2.5">
+            <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Gym Name</span>
+            <input id="editGymName" type="text" required class="mt-0.5 w-full bg-transparent text-sm font-medium focus:outline-none" style="color:var(--ink)" />
+          </label>
+          <label class="block px-4 py-2.5">
+            <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Location</span>
+            <input id="editGymLoc" type="text" required class="mt-0.5 w-full bg-transparent text-sm font-medium focus:outline-none" style="color:var(--ink)" />
+          </label>
+          <div class="grid grid-cols-2 divide-x" style="border-color: var(--rule);">
+            <label class="block px-4 py-2.5">
+              <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Regular (₱)</span>
+              <input id="editGymReg" type="number" min="1" required class="mt-0.5 w-full bg-transparent text-sm font-semibold tabular-nums focus:outline-none" style="color:var(--ink)" />
+            </label>
+            <label class="block px-4 py-2.5" style="border-color: var(--rule);">
+              <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Student (₱)</span>
+              <input id="editGymStu" type="number" min="1" required class="mt-0.5 w-full bg-transparent text-sm font-semibold tabular-nums focus:outline-none" style="color:var(--ink)" />
+            </label>
+          </div>
+          <div class="grid grid-cols-2 divide-x" style="border-color: var(--rule);">
+            <label class="block px-4 py-2.5">
+              <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">GCash Number</span>
+              <input id="editGymGcash" type="text" required class="mt-0.5 w-full bg-transparent font-mono text-xs focus:outline-none" style="color:var(--ink)" />
+            </label>
+            <label class="block px-4 py-2.5" style="border-color: var(--rule);">
+              <span class="block text-[9px] font-semibold uppercase tracking-[0.14em] ink-soft">Grace Days</span>
+              <input id="editGymGrace" type="number" min="0" max="14" required class="mt-0.5 w-full bg-transparent text-sm font-semibold tabular-nums focus:outline-none" style="color:var(--ink)" />
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-action w-full py-3.5 text-sm">Save Gym Profile</button>
+      </form>
+    </div>
+
+    <!-- New User Guidelines Bottom Sheet -->
+    <div id="guideModal" class="absolute inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-sm">
+      <div class="sheet-surface max-h-[86%] w-full overflow-y-auto rounded-t-[34px] p-6 pb-8 space-y-4">
+        <div class="mx-auto h-1 w-10 rounded-full" style="background: var(--rule);"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:#FF942B;">Quick Start</p>
+            <h3 class="display mt-0.5 text-[22px]">New User Guidelines</h3>
+          </div>
+          <button type="button" onclick="closeGuideModal()" class="ink-soft text-sm" aria-label="Close guidelines">✕</button>
+        </div>
+
+        <!-- Role Switcher: Member / Staff -->
+        <div class="grid grid-cols-2 gap-1 rounded-full p-1" style="background: rgba(128,128,140,0.1); border: 1px solid var(--rule);">
+          <button type="button" data-guide-tab="member" onclick="setGuideTab('member')"
+                  class="guide-tab-btn rounded-full py-1.5 text-[12px] font-semibold transition">Member</button>
+          <button type="button" data-guide-tab="staff" onclick="setGuideTab('staff')"
+                  class="guide-tab-btn rounded-full py-1.5 text-[12px] font-semibold transition">Staff &amp; Owner</button>
+        </div>
+
+        <!-- Guidelines Step List -->
+        <div id="guideSteps" class="overflow-hidden rounded-[22px] hairline-list" style="background: var(--hover); border: 1px solid var(--rule);"></div>
+
+        <!-- Core Rules Chips -->
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ink-soft" style="border: 1px solid var(--rule);">1 phone per member</span>
+          <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ink-soft" style="border: 1px solid var(--rule);">Private standing</span>
+        </div>
+
+        <button type="button" onclick="closeGuideModal(true)" class="btn-action w-full py-3.5 text-sm">
+          Got It
+        </button>
+      </div>
+    </div>
+
+    <!-- Test Scan + Daily PIN Sheet -->
+    <div id="pinModal" class="absolute inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-sm">
+      <form id="pinForm" class="sheet-surface w-full rounded-t-[34px] p-6 pb-8 space-y-4">
+        <div class="mx-auto h-1 w-10 rounded-full" style="background: var(--rule);"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="display text-lg">Enter Daily PIN</h3>
+          <button type="button" onclick="closePinModal()" class="ink-soft text-sm">✕</button>
+        </div>
+        <p class="text-xs ink-soft">Sticker verified. Enter the 4 digits posted at the front desk.</p>
+        <input id="pinInput" type="text" inputmode="numeric" maxlength="4" required placeholder="0000"
+               class="w-full rounded-2xl px-4 py-3 text-center font-mono text-3xl font-bold tracking-[0.4em]"
+               style="background: rgba(0,0,0,0.14); border:1px solid var(--rule); color:var(--ink)" />
+        <p id="pinError" class="hidden rounded-xl px-3 py-2 text-xs" style="background:rgba(199,37,8,0.22); color:#FFD185;"></p>
+        <button type="submit" class="btn-action w-full py-3.5 text-sm">Verify & Check In</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const HEAT = {
+      overdue: '#FF540D',
+      grace: '#FF942B',
+      pending_verification: '#FACC15',
+      paid: '#6B7280',
+    };
+    const RANK = { overdue: 1, grace: 2, pending_verification: 3, paid: 4 };
+    const TITLES = { staff: 'Floor', desk: 'Entrance QR', member: 'Live Pass', register: 'Register', checkin: 'Logbook', owner: 'Owner' };
+
+    const state = {
+      tab: 'owner',
+      floorView: '2d',
+      iso: { rotX: 52, rotZ: -28, zoom: 1, preset: 'iso' },
+      online: true,
+      offlineQueue: [],
+      logFilter: 'all',
+      gym: {
+        ownerName: 'Rico',
+        name: 'Iron Yard Talamban',
+        location: 'Talamban, Cebu City',
+        regularPhp: 650,
+        studentPhp: 500,
+        graceDays: 3,
+        gcash: '0917 555 0148',
+      },
+      memberExtended: false,
+      activeMember: { code: 'IYT-101', name: 'Paolo Mendoza', nick: 'Pao', amount: 650, plan: 'Regular' },
+      regPlan: { amount: 650, label: 'Regular' },
+      memberCheckedOut: false,
+      memberPush: true,
+      memberHistory: [
+        { label: 'Checked in', detail: 'Today · 9:12 PM', color: '#FF540D' },
+        { label: 'Checked in', detail: 'Dec 26 · 6:48 PM', color: '#6B7280' },
+        { label: 'Payment verified', detail: 'Nov 13 · ₱650', color: '#34D399' },
+      ],
+      dailyPin: '4821',
+      staticQrSeed: 20260101,
+      floor: [
+        { id: 'c1', code: 'IYT-101', name: 'Paolo Mendoza', nick: 'Pao', amount: 650, standing: 'overdue', days: 14, inAt: '9:12 PM', expAt: '11:42 PM', pinged: false, x: 74, y: 58 },
+        { id: 'c2', code: 'IYT-102', name: 'Karla Abella', nick: 'Karls', amount: 650, standing: 'overdue', days: 6, inAt: '9:19 PM', expAt: '11:49 PM', pinged: false, x: 138, y: 48 },
+        { id: 'c3', code: 'IYT-103', name: 'Miguel Tan', nick: 'Miggy', amount: 500, standing: 'overdue', days: 999, inAt: '9:36 PM', expAt: '12:06 AM', pinged: false, x: 196, y: 72 },
+        { id: 'c4', code: 'IYT-104', name: 'Bea Laborte', nick: 'Bea', amount: 650, standing: 'grace', days: 2, inAt: '8:59 PM', expAt: '11:29 PM', pinged: false, x: 108, y: 112 },
+        { id: 'c5', code: 'IYT-105', name: 'Jomar Quijano', nick: 'Jomar', amount: 650, standing: 'pending_verification', days: 5, inAt: '9:29 PM', expAt: '11:59 PM', pinged: false, x: 170, y: 120 },
+        { id: 'c6', code: 'IYT-106', name: 'Nicole Uy', nick: 'Nic', amount: 650, standing: 'paid', days: 0, inAt: '8:54 PM', expAt: '11:24 PM', pinged: false, x: 218, y: 138 },
+        { id: 'c7', code: 'IYT-107', name: 'Kyle Bacalso', nick: 'Kyle', amount: 500, standing: 'paid', days: 0, inAt: '9:42 PM', expAt: '12:12 AM', pinged: false, x: 136, y: 146 },
+      ],
+      roster: [
+        { code: 'IYT-101', name: 'Paolo Mendoza', amount: 650, standing: 'overdue', days: 14 },
+        { code: 'IYT-102', name: 'Karla Abella', amount: 650, standing: 'overdue', days: 6 },
+        { code: 'IYT-103', name: 'Miguel Tan', amount: 500, standing: 'overdue', days: 999 },
+        { code: 'IYT-104', name: 'Bea Laborte', amount: 650, standing: 'grace', days: 2 },
+        { code: 'IYT-105', name: 'Jomar Quijano', amount: 650, standing: 'pending_verification', days: 5 },
+        { code: 'IYT-106', name: 'Nicole Uy', amount: 650, standing: 'paid', days: 0 },
+        { code: 'IYT-107', name: 'Kyle Bacalso', amount: 500, standing: 'paid', days: 0 },
+        { code: 'IYT-108', name: 'Dana Ortega', amount: 650, standing: 'paid', days: 0, lastSeen: 'Dec 27 · 7:05 PM' },
+      ],
+      payments: [
+        { id: 'p1', member: 'Jomar Quijano', code: 'IYT-105', amount: 650, method: 'gcash', ref: 'GC9041882133', status: 'pending_verification' },
+        { id: 'p2', member: 'Karla Abella', code: 'IYT-102', amount: 650, method: 'cash', ref: 'Cash receipt', status: 'pending_verification' },
+      ],
+      audit: [
+        { label: 'Checked in', detail: 'Miguel Tan', time: '9:36 PM', color: '#FF942B' },
+        { label: 'Payment submitted', detail: 'Jomar Quijano', time: '9:29 PM', color: '#FACC15' },
+      ],
+    };
+
+    const toastEl = document.getElementById('toast');
+    let tTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(tTimer);
+      tTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+    }
+
+    function initials(name) {
+      return name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function shortStatus(m) {
+      if (m.standing === 'paid') return 'Paid';
+      if (m.standing === 'pending_verification') return 'Pending';
+      if (m.standing === 'grace') return `Grace · ${m.days}d`;
+      return m.days >= 999 ? 'Unpaid' : `${m.days}d overdue`;
+    }
+
+    function statusColor(standing) {
+      if (standing === 'overdue') return '#FF540D';
+      if (standing === 'grace') return '#FF942B';
+      if (standing === 'pending_verification') return 'var(--pending)';
+      return 'var(--ink-soft)';
+    }
+
+    function dotChip(m) {
+      const col = HEAT[m.standing];
+      return `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold tabular-nums" style="color:${statusColor(m.standing)}">
+        <span class="h-1.5 w-1.5 rounded-full" style="background:${col}; box-shadow:${m.standing === 'overdue' ? '0 0 6px ' + col : 'none'}"></span>
+        ${shortStatus(m)}
+      </span>`;
+    }
+
+    function sortedFloor() {
+      return [...state.floor].sort((a, b) => {
+        if (RANK[a.standing] !== RANK[b.standing]) return RANK[a.standing] - RANK[b.standing];
+        if (b.days !== a.days) return b.days - a.days;
+        return a.code.localeCompare(b.code);
+      });
+    }
+
+    function renderHeaderRight() {
+      const el = document.getElementById('headerRight');
+      if (state.tab === 'member') {
+        el.innerHTML = `<button type="button" onclick="switchTab('register')" class="btn-ghost px-3 py-1.5 text-[11px] font-semibold">+ Register</button>`;
+      } else if (state.tab === 'register') {
+        el.innerHTML = `<button type="button" onclick="switchTab('member')" class="btn-ghost px-3 py-1.5 text-[11px] font-semibold">Back</button>`;
+      } else if (state.tab === 'checkin') {
+        el.innerHTML = `<button type="button" onclick="exportLogCsv()" class="btn-ghost px-3 py-1.5 text-[11px] font-semibold">Export CSV</button>`;
+      } else {
+        el.innerHTML = '';
+      }
+    }
+
+    window.setFloorView = (v) => { state.floorView = v; renderHeaderRight(); renderStaff(); };
+
+    function renderNav() {
+      document.getElementById('screenTitle').textContent =
+        state.tab === 'owner' ? `Good day, ${state.gym.ownerName}` : TITLES[state.tab];
+      renderHeaderRight();
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        const active = b.dataset.tab === state.tab || (state.tab === 'register' && b.dataset.tab === 'member');
+        b.style.color = active ? 'var(--ink)' : 'var(--ink-soft)';
+        b.classList.toggle('is-active', active);
+      });
+      ['staff', 'desk', 'member', 'register', 'checkin', 'owner'].forEach((t) => {
+        const sec = document.getElementById(`view-${t}`);
+        const show = state.tab === t;
+        sec.classList.toggle('hidden', !show);
+        if (show) {
+          sec.classList.remove('view-enter');
+          void sec.offsetWidth;
+          sec.classList.add('view-enter');
+        }
+      });
+    }
+
+    function floorRowHtml(m) {
+      const canPing = m.standing === 'overdue' || m.standing === 'grace';
+      const subColor = statusColor(m.standing);
+      return `<div onclick="openBeacon('${m.id}')" role="button" tabindex="0"
+        class="row-tap flex cursor-pointer items-center justify-between gap-3 px-4 py-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="avatar">
+            <span>${initials(m.name)}</span>
+            <span class="avatar-dot ${m.standing === 'overdue' ? 'dot-hot' : ''}" style="background:${HEAT[m.standing]}"></span>
+          </div>
+          <div class="min-w-0">
+            <p class="truncate text-[14px] font-semibold tracking-[-0.01em] leading-snug">${m.name}</p>
+            <p class="mt-0.5 truncate text-[12px] tabular-nums leading-tight">
+              <span style="color:${subColor}; font-weight:${canPing ? '600' : '500'}">${shortStatus(m)}</span>
+              <span class="ink-faint"> · ${m.inAt}</span>
+            </p>
+          </div>
+        </div>
+        ${canPing
+          ? `<button onclick="event.stopPropagation();pingMember('${m.id}')" ${m.pinged ? 'disabled' : ''}
+               class="shrink-0 px-3 py-1.5 text-[11px] leading-none ${m.pinged ? 'btn-ghost opacity-45' : 'btn-action'}">
+               ${m.pinged ? 'Sent' : 'Ping'}
+             </button>`
+          : `<svg class="h-4 w-4 shrink-0 ink-faint" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>`
+        }
+      </div>`;
+    }
+
+    function renderStaff() {
+      const list = sortedFloor();
+      const ov = list.filter((m) => m.standing === 'overdue').length;
+      const gr = list.filter((m) => m.standing === 'grace').length;
+      const pd = list.filter((m) => m.standing === 'paid').length;
+      const ratio = Math.min(1, (ov + gr * 0.5) / (list.length || 1));
+
+      document.getElementById('gaugeCount').textContent = list.length;
+      document.getElementById('statOverdue').textContent = ov;
+      document.getElementById('statGrace').textContent = gr;
+      document.getElementById('statPaid').textContent = pd;
+      document.getElementById('gaugeArc').style.strokeDashoffset = String(Math.round(308 * (1 - ratio)));
+
+      document.getElementById('isoBeacons').innerHTML = list.map((m) => {
+        const col = HEAT[m.standing];
+        const h = m.standing === 'overdue' ? (m.days >= 999 ? 40 : 30 + Math.min(12, m.days)) : 22;
+        return `<button onclick="if(!window.__isoDragging) openBeacon('${m.id}')" class="iso-beacon absolute flex flex-col items-center"
+          style="left:${m.x}px; top:${m.y}px; transform-origin: 50% 100%; transform: translate(-50%,-100%) rotateZ(${-state.iso.rotZ}deg) rotateX(${-state.iso.rotX}deg);">
+          <span class="${m.standing === 'overdue' ? 'beacon-hot' : ''} block w-3 rounded-t-full"
+                style="height:${h}px; background:${col}; box-shadow:0 0 12px ${col}cc;"></span>
+          <span class="mt-0.5 rounded px-1 text-[8px] font-bold leading-tight" style="color:var(--ink); background:color-mix(in srgb, var(--raised-solid) 78%, transparent);">${m.nick}</span>
+        </button>`;
+      }).join('');
+      applyIsoTransform(false);
+
+      const needsAction = list.filter((m) => m.standing === 'overdue' || m.standing === 'grace');
+      const otherMembers = list.filter((m) => m.standing !== 'overdue' && m.standing !== 'grace');
+
+      let html = '';
+      if (needsAction.length) {
+        html += `<div>
+          <div class="mb-2 flex items-center justify-between px-1">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Needs Attention</span>
+            <span class="text-[10px] font-semibold tabular-nums ink-faint">${needsAction.length}</span>
+          </div>
+          <div class="overflow-hidden rounded-[26px] surface hairline-inset">
+            ${needsAction.map(floorRowHtml).join('')}
+          </div>
+        </div>`;
+      }
+      if (otherMembers.length) {
+        html += `<div>
+          <div class="mb-2 flex items-center justify-between px-1">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">On Floor</span>
+            <span class="text-[10px] font-semibold tabular-nums ink-faint">${otherMembers.length}</span>
+          </div>
+          <div class="overflow-hidden rounded-[26px] surface hairline-inset">
+            ${otherMembers.map(floorRowHtml).join('')}
+          </div>
+        </div>`;
+      }
+      document.getElementById('floorList').innerHTML = html || `<div class="rounded-[26px] p-6 text-center text-xs ink-soft surface">No one currently on the floor.</div>`;
+    }
+
+    window.pingMember = (id) => {
+      const m = state.floor.find((x) => x.id === id);
+      if (!m || m.pinged) return;
+      m.pinged = true;
+      state.audit.unshift({ label: 'Ping sent', detail: m.name, time: nowTime(), color: '#FF540D' });
+      showToast(`Pinged ${m.nick} with GCash instructions`);
+      renderStaff(); renderOwner();
+    };
+
+    window.logCashQuick = (id) => {
+      const m = state.floor.find((x) => x.id === id);
+      if (!m) return;
+      state.payments.unshift({ id: 'p' + Date.now(), member: m.name, code: m.code, amount: m.amount, method: 'cash', ref: 'Cash receipt', status: 'pending_verification' });
+      m.standing = 'pending_verification';
+      state.audit.unshift({ label: 'Cash logged', detail: `${m.name} · ₱${m.amount}`, time: nowTime(), color: '#FACC15' });
+      showToast(`Logged ₱${m.amount} cash for ${m.nick}`);
+      renderStaff(); renderMember(); renderOwner();
+    };
+
+    window.removeMember = (id) => {
+      const m = state.floor.find((x) => x.id === id);
+      state.floor = state.floor.filter((x) => x.id !== id);
+      if (m) showToast(`Removed ${m.nick} from floor`);
+      renderStaff(); renderCheckin(); renderOwner();
+    };
+
+    window.openBeacon = (id) => {
+      const m = state.floor.find((x) => x.id === id);
+      if (!m) return;
+      const canPing = m.standing === 'overdue' || m.standing === 'grace';
+      document.getElementById('beaconModalCard').innerHTML = `
+        <div class="mx-auto h-1 w-10 rounded-full" style="background: var(--rule);"></div>
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="display text-xl">${m.name}</h3>
+            <div class="mt-1">${dotChip(m)}</div>
+          </div>
+          <button onclick="closeBeacon()" class="ink-soft text-sm">✕</button>
+        </div>
+        <div class="lit-line"></div>
+        <p class="text-xs ink-soft tabular-nums">${m.code} · ₱${m.amount}/mo · In ${m.inAt} · Exp ${m.expAt}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${canPing ? `<button onclick="pingMember('${m.id}');closeBeacon()" ${m.pinged ? 'disabled' : ''} class="${m.pinged ? 'btn-ghost opacity-45' : 'btn-action'} col-span-2 py-3 text-xs">${m.pinged ? 'Already Pinged This Visit' : 'Ping to Pay'}</button>` : ''}
+          <button onclick="logCashQuick('${m.id}');closeBeacon()" class="btn-ghost py-2.5 text-xs">Log Cash</button>
+          <button onclick="removeMember('${m.id}');closeBeacon()" class="btn-ghost py-2.5 text-xs">Remove</button>
+        </div>`;
+      const mod = document.getElementById('beaconModal');
+      mod.classList.remove('hidden'); mod.classList.add('flex');
+    };
+    window.closeBeacon = () => { const m = document.getElementById('beaconModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+    function renderQr(seed) {
+      const cells = [];
+      let s = seed;
+      const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+      const isFinder = (r, c) => (r < 5 && c < 5) || (r < 5 && c >= 12) || (r >= 12 && c < 5);
+      for (let r = 0; r < 17; r++) for (let c = 0; c < 17; c++) {
+        let dark = false;
+        if (isFinder(r, c)) {
+          const lr = r >= 12 ? r - 12 : r, lc = c >= 12 ? c - 12 : c;
+          dark = lr === 0 || lr === 4 || lc === 0 || lc === 4 || (lr === 2 && lc === 2);
+        } else dark = rand() > 0.48;
+        cells.push(`<div style="background:${dark ? '#000' : '#fff'}"></div>`);
+      }
+      document.getElementById('qrMatrix').innerHTML = cells.join('');
+      
+    }
+
+    function renderMember() {
+      const am = state.activeMember;
+      const pao = state.floor.find((x) => x.code === am.code) || { standing: am.standing || 'overdue', days: am.days ?? 14 };
+      document.getElementById('memberCodeTop').textContent = am.code;
+      document.getElementById('memberInitials').textContent = initials(am.name);
+      document.getElementById('memberNameHeading').textContent = am.name;
+      document.getElementById('memberPlanRate').textContent = `₱${am.amount} / mo`;
+      const col = HEAT[pao.standing];
+      const arc = document.getElementById('memberHaloArc');
+      arc.setAttribute('stroke', col);
+      arc.style.filter = `drop-shadow(0 0 10px ${col}99)`;
+      document.getElementById('memberCardGlow').style.background = col;
+      document.getElementById('memberStandingBadge').innerHTML = dotChip(pao);
+      document.getElementById('memberFloorState').textContent = state.memberCheckedOut ? 'Off Floor' : 'On Floor';
+
+      const sessLine = document.getElementById('memberSessionLine');
+      const actionRow = document.getElementById('memberActionRow');
+      if (state.memberCheckedOut) {
+        sessLine.textContent = 'Not checked in today';
+        actionRow.innerHTML = `<button type="button" onclick="openPinModal()" class="btn-action w-full py-3 text-xs">Scan QR &amp; Enter Daily PIN</button>`;
+      } else {
+        sessLine.innerHTML = `In 9:12 PM · Clears <span class="font-semibold" style="color:var(--ink)">11:59 PM</span>`;
+        actionRow.innerHTML = `<button type="button" onclick="memberCheckOut()" class="btn-ghost w-full py-2.5 text-xs">Check Out</button>`;
+      }
+
+      const rem = document.getElementById('memberReminderCard');
+      rem.classList.toggle('hidden', pao.standing === 'paid' || pao.standing === 'pending_verification');
+
+      const proofBtn = document.getElementById('btnOpenProof');
+      proofBtn.textContent = pao.standing === 'pending_verification' ? 'Proof Submitted · Awaiting Check' : 'Submit GCash Reference';
+      proofBtn.disabled = pao.standing === 'pending_verification';
+      proofBtn.style.opacity = pao.standing === 'pending_verification' ? '0.6' : '1';
+
+      document.getElementById('memberHistory').innerHTML = state.memberHistory.map((h) => `
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="flex items-center gap-2.5 font-medium">
+            <span class="h-1.5 w-1.5 rounded-full" style="background:${h.color}"></span>
+            ${h.label}
+          </span>
+          <span class="text-[12px] ink-soft tabular-nums">${h.detail}</span>
+        </div>`).join('');
+    }
+
+    window.memberCheckOut = () => {
+      state.memberCheckedOut = true;
+      state.memberHistory.unshift({ label: 'Checked out', detail: `Today · ${nowTime()}`, color: '#6B7280' });
+      showToast('Checked out — great workout!');
+      renderMember();
+    };
+    window.copyGcashNumber = () => {
+      navigator.clipboard?.writeText('09175550148').catch(() => {});
+      showToast('Copied GCash: 0917 555 0148');
+    };
+    window.toggleMemberPush = () => {
+      state.memberPush = !state.memberPush;
+      document.getElementById('btnPushToggle').style.background = state.memberPush ? '#FF540D' : 'rgba(128,128,140,0.35)';
+      document.getElementById('pushKnob').style.transform = state.memberPush ? 'translateX(20px)' : 'translateX(0px)';
+      showToast(state.memberPush ? 'Dues reminders enabled' : 'Dues reminders paused');
+    };
+
+    window.setLogFilter = (f) => { state.logFilter = f; renderCheckin(); };
+
+    window.logCheckOut = (code) => {
+      const floorRow = state.floor.find((f) => f.code === code);
+      const rosterRow = state.roster.find((r) => r.code === code);
+      if (floorRow) state.floor = state.floor.filter((f) => f.code !== code);
+      if (rosterRow) rosterRow.lastSeen = `Out · ${nowTime()}`;
+      showToast(`Logged out ${rosterRow ? rosterRow.name : code}`);
+      renderStaff(); renderCheckin(); renderMember(); renderOwner();
+    };
+
+    window.exportLogCsv = () => {
+      const rows = [['Code', 'Name', 'Presence', 'Standing', 'Days Overdue', 'Monthly PHP', 'Last Activity']];
+      state.roster.forEach((m) => {
+        const f = state.floor.find((x) => x.code === m.code);
+        rows.push([
+          m.code,
+          `"${m.name.replace(/"/g, '""')}"`,
+          f ? 'Inside' : 'Outside',
+          m.standing,
+          m.days,
+          m.amount,
+          `"${f ? 'In ' + f.inAt : (m.lastSeen || 'Not logged today')}"`,
+        ]);
+      });
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `veira-logbook-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported Veira logbook CSV');
+    };
+
+    function renderCheckin() {
+      const q = document.getElementById('checkinSearch').value.toLowerCase().trim();
+      const insideCount = state.roster.filter((r) => state.floor.some((f) => f.code === r.code)).length;
+      const outsideCount = state.roster.length - insideCount;
+
+      document.getElementById('logTotal').textContent = state.roster.length;
+      document.getElementById('logInside').textContent = insideCount;
+      document.getElementById('logOutside').textContent = outsideCount;
+
+      document.querySelectorAll('.log-filter-btn').forEach((btn) => {
+        const active = btn.dataset.logFilter === state.logFilter;
+        btn.style.background = active ? 'var(--action-bg)' : 'rgba(128,128,140,0.08)';
+        btn.style.color = active ? 'var(--on-action)' : 'var(--ink-soft)';
+        btn.style.border = active ? '1px solid transparent' : '1px solid var(--rule)';
+      });
+
+      const filtered = state.roster
+        .filter((r) => {
+          const isIn = state.floor.some((f) => f.code === r.code);
+          if (state.logFilter === 'inside' && !isIn) return false;
+          if (state.logFilter === 'outside' && isIn) return false;
+          return !q || r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q);
+        })
+        .sort((a, b) => {
+          const aIn = state.floor.some((f) => f.code === a.code) ? 0 : 1;
+          const bIn = state.floor.some((f) => f.code === b.code) ? 0 : 1;
+          if (aIn !== bIn) return aIn - bIn;
+          return a.code.localeCompare(b.code);
+        });
+
+      const listEl = document.getElementById('checkinList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs ink-soft">No matching members</div>`;
+      } else {
+        listEl.innerHTML = filtered.map((m) => {
+          const floorEntry = state.floor.find((f) => f.code === m.code);
+          const isInside = Boolean(floorEntry);
+          const presenceDot = isInside ? '#34D399' : '#6B7280';
+          const timeMeta = isInside ? `Inside · In ${floorEntry.inAt}` : `Outside · ${m.lastSeen || 'Not logged'}`;
+          return `<div class="row-tap flex items-center justify-between gap-3 px-4 py-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="avatar">
+                <span>${initials(m.name)}</span>
+                <span class="avatar-dot" style="background:${presenceDot}"></span>
+              </div>
+              <div class="min-w-0">
+                <p class="truncate text-[14px] font-semibold tracking-[-0.01em] leading-snug">
+                  ${m.name}
+                  <span class="ml-1 font-mono text-[10px] font-normal ink-faint">${m.code}</span>
+                </p>
+                <p class="mt-0.5 truncate text-[11px] tabular-nums leading-tight">
+                  <span style="color:${isInside ? '#34D399' : 'var(--ink-soft)'}; font-weight:${isInside ? '600' : '400'}">${timeMeta}</span>
+                  <span class="ink-faint"> · ${shortStatus(m)}</span>
+                </p>
+              </div>
+            </div>
+            ${isInside && state.online
+              ? `<button onclick="logCheckOut('${m.code}')" class="btn-ghost shrink-0 px-3 py-1.5 text-[11px] leading-none">Log Out</button>`
+              : `<button onclick="manualCheckIn('${m.code}')" class="${state.online ? 'btn-action' : 'btn-ghost'} shrink-0 px-3 py-1.5 text-[11px] leading-none">
+                  ${state.online ? 'Check In' : 'Queue'}
+                </button>`
+            }
+          </div>`;
+        }).join('');
+      }
+      const syncBtn = document.getElementById('btnSyncNow');
+      syncBtn.classList.toggle('hidden', state.offlineQueue.length === 0);
+      syncBtn.textContent = `Sync (${state.offlineQueue.length})`;
+    }
+
+    window.manualCheckIn = (code) => {
+      const r = state.roster.find((x) => x.code === code);
+      if (!r) return;
+      if (!state.online) {
+        state.offlineQueue.push({ code: r.code, name: r.name });
+        showToast(`Queued ${r.name} offline`);
+        renderCheckin(); return;
+      }
+      if (!state.floor.some((f) => f.code === r.code)) {
+        state.floor.push({ id: 'c' + Date.now(), code: r.code, name: r.name, nick: r.name.split(' ')[0], amount: r.amount, standing: r.standing, days: r.days, inAt: nowTime(), expAt: '12:15 AM', pinged: false, x: 140, y: 96 });
+      }
+      showToast(`Checked in ${r.name}`);
+      renderStaff(); renderCheckin(); renderOwner();
+    };
+
+    function renderOwner() {
+      const pending = state.payments.filter((p) => p.status === 'pending_verification');
+      const totalPhp = pending.reduce((s, p) => s + p.amount, 0);
+      const overdueCount = state.roster.filter((r) => r.standing === 'overdue').length;
+      const mono = state.gym.name.split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'GY';
+      document.getElementById('ownerGymMono').textContent = mono;
+      document.getElementById('ownerGymName').textContent = state.gym.name;
+      const hdrGym = document.getElementById('headerGymName');
+      if (hdrGym) hdrGym.textContent = state.gym.name;
+      const spGym = document.getElementById('splashGymName');
+      if (spGym) spGym.textContent = state.gym.name;
+      document.getElementById('ownerGymLoc').textContent = state.gym.location;
+      document.getElementById('gymRateReg').textContent = `₱${state.gym.regularPhp}`;
+      document.getElementById('gymRateStu').textContent = `₱${state.gym.studentPhp}`;
+      document.getElementById('gymGraceDays').textContent = `${state.gym.graceDays}d`;
+      document.getElementById('ownerGcashLine').textContent = `${state.gym.gcash} · ${state.gym.name.toUpperCase()}`;
+
+      document.getElementById('ownerKpis').innerHTML = `
+        <div class="relative overflow-hidden rounded-[22px] p-4 surface">
+          <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full opacity-20 blur-xl" style="background:#34D399;"></div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Inside Now</p>
+          <p class="display mt-1.5 text-[28px]" style="color:#34D399;">${state.floor.length}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-[22px] p-4 surface">
+          <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full opacity-25 blur-xl" style="background:var(--pending);"></div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Pending</p>
+          <p class="display mt-1.5 text-[28px]" style="color:var(--pending);">₱${totalPhp.toLocaleString()}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-[22px] p-4 surface">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Registered</p>
+          <p class="display mt-1.5 text-[28px]">${state.roster.length}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-[22px] p-4 surface">
+          <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full opacity-25 blur-xl" style="background:#FF540D;"></div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] ink-soft">Overdue</p>
+          <p class="display mt-1.5 text-[28px]" style="color:#FF540D;">${overdueCount}</p>
+        </div>
+      `;
+      document.getElementById('ownerQueue').innerHTML = state.payments.map((p) => `
+        <div class="flex items-center justify-between gap-2 px-4 py-3">
+          <div class="min-w-0">
+            <p class="truncate text-[14px] font-semibold tracking-[-0.01em]">${p.member}</p>
+            <p class="mt-0.5 truncate text-[11px] ink-soft font-mono">₱${p.amount} · ${p.ref}</p>
+          </div>
+          ${p.status === 'pending_verification' ? `
+            <div class="flex shrink-0 gap-1.5">
+              <button onclick="decidePayment('${p.id}','verified')" class="btn-action px-3 py-1.5 text-[11px] leading-none">Verify</button>
+              <button onclick="decidePayment('${p.id}','rejected')" class="btn-ghost px-2.5 py-1.5 text-[11px] leading-none">✕</button>
+            </div>` : `<span class="text-[11px] font-semibold ink-soft capitalize">${p.status}</span>`}
+        </div>`).join('');
+      document.getElementById('ownerAudit').innerHTML = state.audit.slice(0, 5).map((a) => `
+        <div class="flex items-center justify-between gap-3 px-4 py-3">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full" style="background:${a.color || '#FF942B'}"></span>
+            <span class="truncate text-[13px]"><span class="font-semibold">${a.label}</span><span class="ink-soft"> · ${a.detail}</span></span>
+          </div>
+          <span class="ink-faint shrink-0 text-[11px] tabular-nums">${a.time}</span>
+        </div>`).join('');
+    }
+
+    window.decidePayment = (id, status) => {
+      const p = state.payments.find((x) => x.id === id);
+      if (!p) return;
+      p.status = status;
+      const m = state.floor.find((x) => x.code === p.code);
+      if (m && status === 'verified') { m.standing = 'paid'; m.days = 0; }
+      else if (m && status === 'rejected') { m.standing = 'overdue'; }
+      state.audit.unshift({ label: status === 'verified' ? 'Payment verified' : 'Payment rejected', detail: p.member, time: nowTime(), color: status === 'verified' ? '#34D399' : '#FF540D' });
+      showToast(status === 'verified' ? `Verified ${p.member}` : `Rejected ${p.member}`);
+      renderOwner(); renderStaff(); renderMember();
+    };
+
+    function nowTime() {
+      return new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date());
+    }
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('statusClock').textContent =
+        new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', hour12: false }).format(now);
+      const mc = document.getElementById('memberLiveClock');
+      if (mc) {
+        mc.textContent = new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+      }
+    }
+
+    window.switchTab = (t) => { state.tab = t; renderNav(); };
+    window.selectRegPlan = (amount, label) => {
+      state.regPlan = { amount, label };
+      document.querySelectorAll('.reg-plan-btn').forEach((btn) => {
+        const active = Number(btn.dataset.plan) === amount;
+        btn.style.borderColor = active ? '#FF540D' : 'var(--rule)';
+        btn.style.boxShadow = active ? '0 0 0 1px #FF540D, var(--shadow-card)' : 'var(--shadow-card)';
+      });
+    };
+    selectRegPlan(650, 'Regular');
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const nick = document.getElementById('regNick').value.trim() || name.split(' ')[0];
+      const consent = document.getElementById('regPrivacy').checked;
+      const err = document.getElementById('regError');
+      if (name.length < 2) {
+        err.textContent = 'Please enter your full name.';
+        err.classList.remove('hidden'); return;
+      }
+      if (!consent) {
+        err.textContent = 'Please accept the R.A. 10173 Privacy Notice to continue.';
+        err.classList.remove('hidden'); return;
+      }
+      err.classList.add('hidden');
+      const nextNum = 101 + state.roster.length;
+      const code = `IYT-${nextNum}`;
+      const newMember = { code, name, nick, amount: state.regPlan.amount, plan: state.regPlan.label, standing: 'overdue', days: 999 };
+      state.roster.unshift(newMember);
+      state.activeMember = newMember;
+      state.memberCheckedOut = true;
+      state.memberHistory = [{ label: 'Registered', detail: `Today · ${code}`, color: '#34D399' }];
+      state.audit.unshift({ label: 'Member joined', detail: `${name} (${code})`, time: nowTime(), color: '#34D399' });
+      e.target.reset();
+      selectRegPlan(650, 'Regular');
+      renderCheckin(); renderMember(); renderOwner();
+      state.tab = 'member';
+      renderNav();
+      showToast(`Welcome ${nick}! Pass ${code} ready.`);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderNav(); }));
+    document.getElementById('btnTheme').addEventListener('click', (e) => {
+      const isLight = document.documentElement.classList.toggle('aluminium');
+      e.target.textContent = isLight ? 'Dark' : 'Light';
+    });
+    document.getElementById('checkinSearch').addEventListener('input', renderCheckin);
+    document.getElementById('btnToggleOnline').addEventListener('click', (e) => {
+      state.online = !state.online;
+      e.target.textContent = state.online ? 'Online · Tap for Offline' : 'Offline Mode';
+      renderCheckin();
+    });
+    document.getElementById('btnSyncNow').addEventListener('click', () => {
+      const n = state.offlineQueue.length;
+      state.offlineQueue.forEach((item) => {
+        if (!state.floor.some((f) => f.code === item.code)) {
+          const r = state.roster.find((x) => x.code === item.code);
+          if (r) state.floor.push({ id: 'c' + Math.random(), code: r.code, name: r.name, nick: r.name.split(' ')[0], amount: r.amount, standing: r.standing, days: r.days, inAt: nowTime(), expAt: '12:20 AM', pinged: false, x: 140, y: 100 });
+        }
+      });
+      state.offlineQueue = [];
+      showToast(`Synced ${n} queued check-in(s)`);
+      renderCheckin(); renderStaff(); renderOwner();
+    });
+
+    const proofModal = document.getElementById('proofModal');
+    document.getElementById('btnOpenProof').addEventListener('click', () => { proofModal.classList.remove('hidden'); proofModal.classList.add('flex'); });
+    document.getElementById('btnCloseProof').addEventListener('click', () => { proofModal.classList.add('hidden'); proofModal.classList.remove('flex'); document.getElementById('proofError').classList.add('hidden'); });
+    document.getElementById('proofForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const norm = document.getElementById('proofRefInput').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const errEl = document.getElementById('proofError');
+      if (state.payments.some((p) => p.ref === norm && p.status !== 'rejected')) {
+        errEl.textContent = `Duplicate ref: ${norm}`;
+        errEl.classList.remove('hidden'); return;
+      }
+      state.payments.unshift({ id: 'p' + Date.now(), member: 'Paolo Mendoza', code: 'IYT-101', amount: 650, method: 'gcash', ref: norm, status: 'pending_verification' });
+      const pao = state.floor.find((x) => x.code === 'IYT-101');
+      if (pao) pao.standing = 'pending_verification';
+      document.getElementById('proofRefInput').value = '';
+      proofModal.classList.add('hidden'); proofModal.classList.remove('flex');
+      state.memberHistory.unshift({ label: 'Proof submitted', detail: `Today · ${norm}`, color: '#FACC15' });
+      showToast('Proof submitted — pings paused');
+      renderMember(); renderStaff(); renderOwner();
+    });
+
+    const ISO_PRESETS = {
+      iso: { rotX: 52, rotZ: -28, zoom: 1 },
+      top: { rotX: 0, rotZ: 0, zoom: 1.04 },
+      low: { rotX: 68, rotZ: -16, zoom: 1.1 },
+    };
+
+    function applyIsoTransform(animate) {
+      const plane = document.getElementById('isoPlane');
+      if (!plane) return;
+      plane.style.transition = animate ? 'transform 260ms cubic-bezier(0.22,1,0.36,1)' : 'none';
+      plane.style.transform = `perspective(680px) scale(${state.iso.zoom.toFixed(2)}) rotateX(${state.iso.rotX.toFixed(1)}deg) rotateZ(${state.iso.rotZ.toFixed(1)}deg)`;
+      document.querySelectorAll('.iso-beacon').forEach((el) => {
+        el.style.transition = animate ? 'transform 260ms cubic-bezier(0.22,1,0.36,1)' : 'none';
+        el.style.transform = `translate(-50%,-100%) rotateZ(${(-state.iso.rotZ).toFixed(1)}deg) rotateX(${(-state.iso.rotX).toFixed(1)}deg)`;
+      });
+      const readout = document.getElementById('isoReadout');
+      if (readout) readout.textContent = `${Math.round(state.iso.rotX)}° · ${Math.round(state.iso.rotZ)}°`;
+      document.querySelectorAll('.iso-preset-btn').forEach((btn) => {
+        const active = btn.dataset.isoPreset === state.iso.preset;
+        btn.style.background = active ? 'var(--action-bg)' : 'rgba(128,128,140,0.08)';
+        btn.style.color = active ? 'var(--on-action)' : 'var(--ink-soft)';
+        btn.style.border = active ? '1px solid transparent' : '1px solid var(--rule)';
+      });
+    }
+
+    window.setIsoPreset = (name) => {
+      const p = ISO_PRESETS[name] || ISO_PRESETS.iso;
+      state.iso = { ...p, preset: name };
+      applyIsoTransform(true);
+    };
+
+    window.adjustIsoZoom = (delta) => {
+      state.iso.zoom = Math.max(0.7, Math.min(1.55, state.iso.zoom + delta));
+      state.iso.preset = 'custom';
+      applyIsoTransform(true);
+    };
+
+    (function bindIsoControls() {
+      const stage = document.getElementById('isoStage');
+      if (!stage) return;
+      let dragging = false;
+      let moved = false;
+      let startX = 0, startY = 0;
+      let startRotX = 0, startRotZ = 0;
+      const pointers = new Map();
+      let lastPinchDist = null;
+
+      function pinchDist() {
+        const vals = [...pointers.values()];
+        if (vals.length < 2) return null;
+        return Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y);
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button[onclick*="adjustIsoZoom"]')) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          lastPinchDist = pinchDist();
+          dragging = false;
+          return;
+        }
+        dragging = true;
+        moved = false;
+        window.__isoDragging = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        startRotX = state.iso.rotX;
+        startRotZ = state.iso.rotZ;
+        stage.setPointerCapture?.(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const d = pinchDist();
+          if (d && lastPinchDist) {
+            const diff = (d - lastPinchDist) * 0.005;
+            state.iso.zoom = Math.max(0.7, Math.min(1.55, state.iso.zoom + diff));
+            state.iso.preset = 'custom';
+            applyIsoTransform(false);
+          }
+          lastPinchDist = d;
+          window.__isoDragging = true;
+          return;
+        }
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 5) {
+          moved = true;
+          window.__isoDragging = true;
+        }
+        state.iso.rotZ = ((startRotZ - dx * 0.45 + 180) % 360) - 180;
+        if (state.iso.rotZ < -180) state.iso.rotZ += 360;
+        state.iso.rotX = Math.max(0, Math.min(78, startRotX - dy * 0.4));
+        state.iso.preset = 'custom';
+        applyIsoTransform(false);
+      });
+
+      const endPointer = (e) => {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) lastPinchDist = null;
+        if (dragging && moved) {
+          setTimeout(() => { window.__isoDragging = false; }, 60);
+        } else {
+          window.__isoDragging = false;
+        }
+        dragging = false;
+      };
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        state.iso.zoom = Math.max(0.7, Math.min(1.55, state.iso.zoom - e.deltaY * 0.0012));
+        state.iso.preset = 'custom';
+        applyIsoTransform(false);
+      }, { passive: false });
+    })();
+
+        window.copyDailyPin = () => {
+      navigator.clipboard?.writeText(state.dailyPin).catch(() => {});
+      showToast(`Copied Daily PIN: ${state.dailyPin}`);
+    };
+    window.openPinModal = () => {
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinInput').value = '';
+      const m = document.getElementById('pinModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      setTimeout(() => document.getElementById('pinInput').focus(), 80);
+    };
+    window.closePinModal = () => {
+      const m = document.getElementById('pinModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('pinInput').value.replace(/\D/g, '');
+      const err = document.getElementById('pinError');
+      if (val !== state.dailyPin) {
+        err.textContent = `Wrong PIN. Check the 4 digits at the counter (${state.dailyPin} today).`;
+        err.classList.remove('hidden');
+        return;
+      }
+      closePinModal();
+      state.memberCheckedOut = false;
+      state.memberHistory.unshift({ label: 'Checked in', detail: `Today · ${nowTime()}`, color: '#FF540D' });
+      renderMember();
+      showToast('Checked in — clears midnight PHT');
+    });
+
+    document.getElementById('dailyPinDisplay').textContent = state.dailyPin;
+    renderNav(); renderStaff(); renderQr(state.staticQrSeed); renderMember(); renderCheckin(); renderOwner(); updateClock();
+    let splashTimer;
+    let splashRaf;
+    function showSplash() {
+      const sp = document.getElementById('veiraSplash');
+      const logo = document.getElementById('splashLogoWrap');
+      const bar = document.getElementById('splashBar');
+      const pct = document.getElementById('splashPct');
+      const sc = document.getElementById('splashClock');
+      if (!sp || !logo || !bar) return;
+      clearTimeout(splashTimer);
+      cancelAnimationFrame(splashRaf);
+      sp.classList.remove('is-hidden');
+      if (sc) {
+        sc.textContent = new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date());
+      }
+      const svg = logo.querySelector('svg');
+      if (svg) logo.replaceChild(svg.cloneNode(true), svg);
+      bar.classList.remove('v-rule-fill');
+      void bar.offsetWidth;
+      bar.classList.add('v-rule-fill');
+
+      const start = performance.now();
+      const dur = 1350;
+      function tick(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        if (pct) pct.textContent = String(Math.round(eased * 100)).padStart(2, '0');
+        if (t < 1) splashRaf = requestAnimationFrame(tick);
+      }
+      splashRaf = requestAnimationFrame(tick);
+      splashTimer = setTimeout(() => sp.classList.add('is-hidden'), 1550);
+    }
+    const GUIDE_CONTENT = {
+      member: [
+        { num: '01', title: 'Register once', body: 'Enter your name, pick Regular (₱650) or Student (₱500), and accept the privacy notice. This phone binds automatically.' },
+        { num: '02', title: 'Scan sticker + enter Daily PIN', body: 'Scan the laminated QR code at the desk and type today’s 4-digit PIN posted on the counter whiteboard.' },
+        { num: '03', title: 'Sessions clear at midnight', body: 'Your check-in clears automatically at 11:59 PM (PHT), or tap Check Out on your Pass when you leave.' },
+        { num: '04', title: 'Pay & pause reminders', body: 'Send dues via GCash (0917 555 0148) and submit your reference on your Pass. Reminders pause while pending.' },
+      ],
+      staff: [
+        { num: '01', title: 'Copy the Daily PIN each morning', body: 'Print the permanent Entrance QR sticker once. Each morning, copy the 4-digit PIN from the QR tab onto the whiteboard.' },
+        { num: '02', title: 'Monitor the Live Floor', body: 'The Floor tab shows everyone inside on the interactive 3D map. Tap any pulsing beacon to send a polite GCash ping (max 1 per visit).' },
+        { num: '03', title: 'Use Logbook instead of paper', body: 'The Log tab tracks every registered member (Inside & Outside), works offline with sync queueing, and exports CSV backups.' },
+        { num: '04', title: 'Verify payments in Owner', body: 'Approve GCash or cash claims to mark members Paid. Duplicate reference numbers are flagged automatically.' },
+      ],
+    };
+
+    window.setGuideTab = (tab) => {
+      const steps = GUIDE_CONTENT[tab] || GUIDE_CONTENT.member;
+      document.querySelectorAll('.guide-tab-btn').forEach((btn) => {
+        const active = btn.dataset.guideTab === tab;
+        btn.style.background = active ? 'var(--action-bg)' : 'transparent';
+        btn.style.color = active ? 'var(--on-action)' : 'var(--ink-soft)';
+      });
+      document.getElementById('guideSteps').innerHTML = steps.map((s) => `
+        <div class="flex items-start gap-3.5 px-4 py-3.5">
+          <span class="mt-0.5 font-mono text-[11px] font-bold tabular-nums" style="color:#FF942B;">${s.num}</span>
+          <div>
+            <p class="text-[13px] font-semibold leading-snug">${s.title}</p>
+            <p class="mt-0.5 text-[11.5px] leading-relaxed ink-soft">${s.body}</p>
+          </div>
+        </div>`).join('');
+    };
+
+    window.openGuideModal = (initialTab) => {
+      const tab = initialTab || ((state.tab === 'member' || state.tab === 'register') ? 'member' : 'staff');
+      setGuideTab(tab);
+      const m = document.getElementById('guideModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.closeGuideModal = (showConfirm) => {
+      const m = document.getElementById('guideModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      if (showConfirm) showToast('Tap ? anytime to reopen guidelines');
+    };
+
+    const TOUR_STEPS = [
+      {
+        tab: 'checkin',
+        target: '#tourLogKpis',
+        title: 'Digital Logbook',
+        body: 'Track every registered member — Inside and Outside — replacing the paper logbook automatically.',
+      },
+      {
+        tab: 'checkin',
+        target: '#tourLogFilters',
+        title: 'Filter & Go Offline',
+        body: 'Switch between All, Inside, or Outside in one tap. Check-ins even queue safely when Wi-Fi dips.',
+      },
+      {
+        tab: 'staff',
+        target: '#isoStage',
+        title: 'Interactive 3D Floor',
+        body: 'Drag to rotate, pinch to zoom, or tap any pulsing beacon to send a polite GCash reminder.',
+      },
+      {
+        tab: 'desk',
+        target: '#tourQrCard',
+        title: 'Permanent QR Sticker',
+        body: 'Print and laminate this code once for your counter. No tablet or charging needed.',
+      },
+      {
+        tab: 'desk',
+        target: '#tourPinCard',
+        title: 'Morning Daily PIN',
+        body: 'Copy these 4 digits onto your whiteboard each morning. Old photos of the QR won’t work without it.',
+      },
+      {
+        tab: 'member',
+        target: '#tourMemberCard',
+        title: 'Private Live Pass',
+        body: 'Bound to 1 phone with a live clock. Sessions clear automatically at 11:59 PM (PHT).',
+      },
+    ];
+
+    let tourIdx = 0;
+
+    function positionTourStep(step) {
+      const phone = document.querySelector('.phone');
+      const spot = document.getElementById('tourSpotlight');
+      const card = document.getElementById('tourCard');
+      const el = document.querySelector(step.target);
+      if (!phone || !spot || !card || !el) return;
+
+      el.scrollIntoView({ behavior: 'instant', block: 'center' });
+
+      requestAnimationFrame(() => {
+        const pr = phone.getBoundingClientRect();
+        const er = el.getBoundingClientRect();
+        const pad = 6;
+        const top = Math.max(8, er.top - pr.top - pad);
+        const left = Math.max(8, er.left - pr.left - pad);
+        const width = Math.min(pr.width - 16, er.width + pad * 2);
+        const height = Math.min(pr.height - 100, er.height + pad * 2);
+
+        spot.style.top = `${top}px`;
+        spot.style.left = `${left}px`;
+        spot.style.width = `${width}px`;
+        spot.style.height = `${height}px`;
+
+        const spaceBelow = pr.height - (top + height) - 18;
+        const cardH = 166;
+        if (spaceBelow >= cardH) {
+          card.style.top = `${Math.min(pr.height - cardH - 16, top + height + 14)}px`;
+        } else {
+          card.style.top = `${Math.max(44, top - cardH - 14)}px`;
+        }
+      });
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourIdx];
+      if (!step) return endTour();
+      state.tab = step.tab;
+      renderNav();
+
+      document.getElementById('tourStepTag').textContent = `Step ${tourIdx + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = step.title;
+      document.getElementById('tourBody').textContent = step.body;
+      document.getElementById('tourBackBtn').style.visibility = tourIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('tourNextBtn').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Done' : 'Next';
+      document.getElementById('tourDots').innerHTML = TOUR_STEPS.map((_, i) => `
+        <span style="height:5px; border-radius:999px; transition:all 200ms ease; width:${i === tourIdx ? '16px' : '5px'}; background:${i === tourIdx ? '#FF540D' : 'var(--rule)'};"></span>
+      `).join('');
+
+      setTimeout(() => positionTourStep(step), 70);
+    }
+
+    window.startTour = (idx = 0) => {
+      closeGuideModal(false);
+      tourIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, idx));
+      document.getElementById('tourOverlay').classList.remove('hidden');
+      renderTourStep();
+    };
+    window.nextTourStep = () => {
+      if (tourIdx >= TOUR_STEPS.length - 1) return endTour(true);
+      tourIdx += 1;
+      renderTourStep();
+    };
+    window.prevTourStep = () => {
+      if (tourIdx <= 0) return;
+      tourIdx -= 1;
+      renderTourStep();
+    };
+    window.endTour = (done) => {
+      document.getElementById('tourOverlay').classList.add('hidden');
+      if (done) showToast('Tour complete — tap ? anytime to replay');
+    };
+
+    window.openGymEditModal = () => {
+      document.getElementById('editOwnerName').value = state.gym.ownerName;
+      document.getElementById('editGymName').value = state.gym.name;
+      document.getElementById('editGymLoc').value = state.gym.location;
+      document.getElementById('editGymReg').value = state.gym.regularPhp;
+      document.getElementById('editGymStu').value = state.gym.studentPhp;
+      document.getElementById('editGymGcash').value = state.gym.gcash;
+      document.getElementById('editGymGrace').value = state.gym.graceDays;
+      const m = document.getElementById('gymEditModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeGymEditModal = () => {
+      const m = document.getElementById('gymEditModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    document.getElementById('gymEditForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.gym.ownerName = document.getElementById('editOwnerName').value.trim() || 'Owner';
+      state.gym.name = document.getElementById('editGymName').value.trim();
+      state.gym.location = document.getElementById('editGymLoc').value.trim();
+      state.gym.regularPhp = Number(document.getElementById('editGymReg').value) || 650;
+      state.gym.studentPhp = Number(document.getElementById('editGymStu').value) || 500;
+      state.gym.gcash = document.getElementById('editGymGcash').value.trim();
+      state.gym.graceDays = Number(document.getElementById('editGymGrace').value) || 0;
+      state.audit.unshift({ label: 'Gym updated', detail: state.gym.name, time: nowTime(), color: '#FF942B' });
+      closeGymEditModal();
+      renderNav();
+      renderOwner();
+      showToast('Gym profile saved');
+    });
+
+        window.replaySplash = showSplash;
+    showSplash();
+
+        setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
